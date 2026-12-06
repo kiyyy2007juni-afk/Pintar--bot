@@ -1,10 +1,10 @@
 
-import requests, base64, io
 from telegram import Update
 from telegram.ext import ApplicationBuilder, MessageHandler, filters, ContextTypes
-TELEGRAM_TOKEN="8603229517:AAHb7u8SPP2lJPy23XHldMPm2RSstW45578"
-OPENROUTER_KEY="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"
-def tanya_ai(pesan, gambar_b64=None):
+import requests, base64, io, os
+
+TELEGRAM_TOKEN = os.getenv("TELEGRAM_TOKEN")
+OPENROUTER_KEY = os.getenv("OPENROUTER_KEY")
     headers={"Authorization": f"Bearer {OPENROUTER_KEY}", "Content-Type": "application/json"}
     if gambar_b64:
         content=[{"type":"text","text":pesan},{"type":"image_url","image_url":{"url":f"data:image/jpeg;base64,{gambar_b64}"}}]
