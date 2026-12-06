@@ -3,7 +3,7 @@ import requests, base64, io
 from telegram import Update
 from telegram.ext import ApplicationBuilder, MessageHandler, filters, ContextTypes
 TELEGRAM_TOKEN="8603229517:AAHb7u8SPP2lJPy23XHldMPm2RSstW45578"
-OPENROUTER_KEY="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"
+OPENROUTER_KEY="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"
 def tanya_ai(pesan, gambar_b64=None):
     headers={"Authorization": f"Bearer {OPENROUTER_KEY}", "Content-Type": "application/json"}
     if gambar_b64:
